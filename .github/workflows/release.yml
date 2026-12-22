@@ -23,7 +23,7 @@ jobs:
           go test ./...
 
       - name: Build linux/amd64
-        run: CGO_ENABLED=0 go build -ldflags "-s -w" -o hello-server-linux-amd64 .
+        run: CGO_ENABLED=0 go build -ldflags "-s -w -X main.version=${GITHUB_REF_NAME#v}" -o hello-server-linux-amd64 .
 
       - name: Create release
         env:
